@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Werkstatt- &amp; Sammlungs-Chronik | Christian Pest (cpestviolins)</title>
+    <meta name="description" content="Chronologische Übersicht aller Zugänge, Restaurationsarbeiten und Veräußerungen der Geigensammlung und Werkstatt Christian Pest (Koblenz) seit 2021.">
+    <style>
+        :root {
+            --primary: #4a2511;
+            --accent: #8b4513;
+            --bg: #faf8f5;
+            --card-bg: #ffffff;
+            --text: #2c241e;
+            --muted: #6e6259;
+            --border: #e2d9ce;
+            --badge-sold: #7a2e2e;
+            --badge-sold-bg: #f8eaea;
+            --badge-coll: #2b5434;
+            --badge-coll-bg: #eaf4ec;
+            --badge-work: #7c5812;
+            --badge-work-bg: #fdf5e4;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #3a1c0c 0%, #5c3018 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 2.2rem;
+            text-align: center;
+            border-bottom: 4px solid #c59b6d;
+        }
+        header h1 {
+            font-size: 2.1rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1.05rem;
+            color: #e8dccb;
+            max-width: 760px;
+            margin: 0 auto 1.4rem;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            display: inline-block;
+            padding: 0.55rem 1.2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 0.92rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .nav-link.active {
+            background-color: #c59b6d;
+            color: #2c1408;
+        }
+        .nav-link.secondary {
+            background-color: rgba(255,255,255,0.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.35);
+        }
+        .nav-link.secondary:hover {
+            background-color: rgba(255,255,255,0.25);
+        }
+        main {
+            max-width: 1180px;
+            margin: 2rem auto;
+            padding: 0 1.2rem;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.8rem;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 6px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .stat-num {
+            font-size: 1.65rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-family: Arial, sans-serif;
+        }
+        .year-strip {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.8rem;
+            font-size: 0.92rem;
+        }
+        .year-strip strong {
+            color: var(--primary);
+        }
+        .year-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem 1.4rem;
+            margin-top: 0.5rem;
+            font-family: Arial, sans-serif;
+            font-size: 0.86rem;
+            color: var(--text);
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            background: var(--card-bg);
+            padding: 1rem 1.2rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 1px solid #cbbba8;
+            border-radius: 4px;
+            background: #fffdfb;
+        }
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.55rem 0.95rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            border: 1px solid var(--accent);
+            background: #fff;
+            color: var(--primary);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .stats-bar {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 0.9rem;
+        }
+        .table-wrap {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow-x: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 2.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th {
+            background-color: #f2ece4;
+            color: var(--primary);
+            padding: 0.85rem 0.95rem;
+            font-size: 0.92rem;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+        td {
+            padding: 0.75rem 0.95rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            font-size: 0.95rem;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #fcfaf7; }
+        .violin-name {
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .violin-name:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        .violin-name-plain {
+            font-weight: bold;
+            color: var(--text);
+        }
+        .doc-tag {
+            display: inline-block;
+            margin-left: 0.4rem;
+            padding: 0.1rem 0.45rem;
+            font-size: 0.72rem;
+            font-family: Arial, sans-serif;
+            background-color: #2b4c7e;
+            color: #fff;
+            border-radius: 3px;
+            vertical-align: middle;
+        }
+        .epoch-tag {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            font-size: 0.8rem;
+            font-family: Arial, sans-serif;
+            background-color: #f2ece4;
+            color: var(--primary);
+            border-radius: 4px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .badge-sold {
+            background-color: var(--badge-sold-bg);
+            color: var(--badge-sold);
+            border: 1px solid #e5c3c3;
+        }
+        .badge-coll {
+            background-color: var(--badge-coll-bg);
+            color: var(--badge-coll);
+            border: 1px solid #c2dec8;
+        }
+        .badge-work {
+            background-color: var(--badge-work-bg);
+            color: var(--badge-work);
+            border: 1px solid #ebd5a7;
+        }
+        .check-yes {
+            color: #2b5434;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .muted {
+            color: #9b8f85;
+        }
+        .exhibition-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid #c59b6d;
+            border-radius: 6px;
+            padding: 1.3rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .exhibition-box h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+        .exhibition-box p {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+        footer {
+            margin-top: 3.5rem;
+            padding: 2rem 1.2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Werkstatt- &amp; Sammlungs-Chronik</h1>
+    <p>Lückenlose zeitliche Dokumentation der Zugänge, Restaurationsarbeiten und Veräußerungen seit 2021 (Stand: 12/2026)</p>
+    <div class="nav-bar">
+        <a href="index.html" class="nav-link secondary">Dokumentierte Instrumenten-Akten (21)</a>
+        <a href="chronik.html" class="nav-link active">Werkstatt- &amp; Sammlungs-Chronik (Gesamtverzeichnis)</a>
+    </div>
+</header>
+
+<main>
+    <div class="summary-grid">
+        <div class="stat-card">
+            <span class="stat-num">83 + 2</span>
+            <span class="stat-label">Violinen &amp; Bratschen gesamt</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">58</span>
+            <span class="stat-label">Restauriert (56 Violinen, 2 Violen)</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">39</span>
+            <span class="stat-label">Verkauft (+ 2 Spende Venezuela)</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">44</span>
+            <span class="stat-label">In Sammlung (davon 26 in Arbeit)</span>
+        </div>
+    </div>
+
+    <div class="year-strip">
+        <strong>Jahresbilanz Zugänge &amp; Abgänge (2021 &ndash; 2026):</strong>
+        <div class="year-items">
+            <span><strong>2021:</strong> 8 EK / 0 VK</span>
+            <span><strong>2022:</strong> 9 EK / 1 VK</span>
+            <span><strong>2023:</strong> 0 EK / 1 VK</span>
+            <span><strong>2024:</strong> 7 EK / 5 VK</span>
+            <span><strong>2025:</strong> 33 EK / 13 VK</span>
+            <span><strong>2026:</strong> 25 Violinen + 2 Violen EK / 18&ndash;19 VK</span>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterChronik()" placeholder="Nach Nummer, Name (z.B. Hopf, Stainer, Barock) oder Jahr suchen...">
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="setChronikFilter('all', this)">Alle (81)</button>
+            <button class="filter-btn" onclick="setChronikFilter('collection', this)">In Sammlung / Spielfertig</button>
+            <button class="filter-btn" onclick="setChronikFilter('workshop', this)">Zur Reparatur / In Arbeit</button>
+            <button class="filter-btn" onclick="setChronikFilter('sold', this)">Verkauft / Vergeben</button>
+        </div>
+    </div>
+
+    <div class="stats-bar" id="statsBar">Angezeigt: 81 von 81 Sammlungs- und Werkstattinstrumenten (mit blauem Tag „Akte“ direkt verlinkt)</div>
+
+    <div class="table-wrap">
+        <table id="chronikTable">
+            <thead>
+                <tr>
+                    <th>Instrument / Werkstattbezeichnung</th>
+                    <th>Epoche / Stil</th>
+                    <th>Ankauf</th>
+                    <th>Werkstatt / Restauration</th>
+                    <th>Status / Verbleib</th>
+                    <th style="text-align:center;">Gelabelt &amp; QR</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-status="sold">
+                    <td><a href="g001.html" class="violin-name">Violine 1 Florigeige ¾</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>12.10.2021</td>
+                    <td>10.-12.2021</td>
+                    <td><span class="badge badge-sold">Verkauft (17.02.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g002.html" class="violin-name">Violine 2 Palisander ¾</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>30.11.2021</td>
+                    <td>12.2021 – 01.2022</td>
+                    <td><span class="badge badge-sold">Verkauft (06.12.2024)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g003.html" class="violin-name">Violine 3 Ebenholz 3/4</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>01.12.2021</td>
+                    <td>01.2022</td>
+                    <td><span class="badge badge-sold">Spende Venezuela</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g004.html" class="violin-name">Violine 4 Moderne Geige</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>12.12.2021</td>
+                    <td>01.2022</td>
+                    <td><span class="badge badge-sold">Verkauft (01.03.2023)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><a href="g005.html" class="violin-name">Violine 5 Supersound ¾</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>14.12.2021</td>
+                    <td>01.-03.2022</td>
+                    <td><span class="badge badge-coll">Sammlung (kommt zurück)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g006.html" class="violin-name">Violine 6 Leinölgeige</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>15.12.2021</td>
+                    <td>01.-04.2022</td>
+                    <td><span class="badge badge-sold">Verkauft (29.01.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g007.html" class="violin-name">Violine 7 Krinergeige ¾</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>17.12.2021</td>
+                    <td>01.-05.2022</td>
+                    <td><span class="badge badge-sold">Verkauft (29.03.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><a href="g008.pdf" target="_blank" rel="noopener" class="violin-name">Violine 8 Florigeige ½</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>19.12.2021</td>
+                    <td>01.-05.2022</td>
+                    <td><span class="badge badge-coll">Sammlung (verliehen)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g009.pdf" target="_blank" rel="noopener" class="violin-name">Violine 9 Holzkistengeige</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>10.01.2022</td>
+                    <td>01.-03.2022</td>
+                    <td><span class="badge badge-sold">Verkauft (02.01.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g010.pdf" target="_blank" rel="noopener" class="violin-name">Violine 10 Tinageige ¾</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>02.22</td>
+                    <td>03.2022</td>
+                    <td><span class="badge badge-sold">Verkauft (09.06.2024)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g011.pdf" target="_blank" rel="noopener" class="violin-name">Violine 11 Gerzgeige</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>02.22</td>
+                    <td>04.2022</td>
+                    <td><span class="badge badge-sold">Verkauft (29.11.2022)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><a href="g012.pdf" target="_blank" rel="noopener" class="violin-name">Violine 12 Hopf 1</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>02.22</td>
+                    <td>10.-12.2024</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 13 Hopf 2</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>15.02.2022</td>
+                    <td>11.2024-01.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (24.11.2026)</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><span class="violin-name-plain">Violine 14 Trödelgeige ¾</span></td>
+                    <td><span class="epoch-tag">Barock</span></td>
+                    <td>08.03.2022</td>
+                    <td>10.-12.2024 (Umbau 2027)</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 15 Reghingeige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>18.03.2022</td>
+                    <td>04.2022</td>
+                    <td><span class="badge badge-sold">Verkauft (01.01.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g016.html" class="violin-name">Violine 16 Klingenthal</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>05.04.2022</td>
+                    <td>11.-12.2024</td>
+                    <td><span class="badge badge-sold">Verkauft (26.02.2026)</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 17 Zopfgeige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>03.04.2022</td>
+                    <td>09.-12.2024</td>
+                    <td><span class="badge badge-sold">Verkauft (17.12.2024)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 18 Stainer 1</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>27.10.2024</td>
+                    <td>11.-12.2024</td>
+                    <td><span class="badge badge-sold">Verkauft (27.12.2024)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 19 Hopf 3</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>27.10.2024</td>
+                    <td>12.2024 – 01.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (28.01.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 20 Mittenwaldgeige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>27.10.2024</td>
+                    <td>11.2024</td>
+                    <td><span class="badge badge-sold">Verkauft (03.12.2024)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><span class="violin-name-plain">Violine 21 Starygeige 18</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>24.11.2024</td>
+                    <td>12.2024 – 12.2026</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 22 Dresden</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>07.12.2024</td>
+                    <td>01.-02.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (14.04.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 23 ¾</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>08.12.2024</td>
+                    <td>02.-05.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (13.05.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 24 Hamm ¾</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>21.12.2024</td>
+                    <td>09.-10.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (29.10.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 25 Stainer 2</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>01.01.2025</td>
+                    <td>01.-02.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (15.03.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 26 Steiner</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>10.01.2025</td>
+                    <td>02.-04.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (03.12.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><a href="g047.pdf" target="_blank" rel="noopener" class="violin-name">Violine 47 alte Geige antikpalast</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>15.01.2025</td>
+                    <td>02.-04.2025</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><span class="violin-name-plain">Violine 28 Sgarabotto</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>17.01.2025</td>
+                    <td>01.-02.2025</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 30 Remisa 88</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>19.01.2025</td>
+                    <td>01.-03.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (26.08.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 31 ½ Kindergeige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>19.01.2025</td>
+                    <td>12.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (26.02.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 32 ¾ Intarsie</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>19.01.2025</td>
+                    <td>12.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (26.02.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 33 leichte Braungeige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>20.01.2025</td>
+                    <td>03.-10.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (28.12.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g049.pdf" target="_blank" rel="noopener" class="violin-name">Violine 49 antikpalast</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="epoch-tag">Spätbarock Übergang</span></td>
+                    <td>22.01.2025</td>
+                    <td>11.-12.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (23.12.2026)</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><a href="g048.pdf" target="_blank" rel="noopener" class="violin-name">Violine 48 Berger Ruggeri</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>28.01.2025</td>
+                    <td>12.2025</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 36 Hals kaputt USA</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>03.02.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 35 Hopf 4GB</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>10.02.2025</td>
+                    <td>03.-04.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (17.01.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 37 dreiviertel</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>11.02.2025</td>
+                    <td>12.2025-09.2026</td>
+                    <td><span class="badge badge-sold">Verkauft (30.10.2026)</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 38 neue Geige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>16.02.2025</td>
+                    <td>02.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (08.03.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 39 3/4 meine kleine Geige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>22.02.2025</td>
+                    <td>02.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (18.03.2025)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><a href="g040.pdf" target="_blank" rel="noopener" class="violin-name">Violine 40 Kathgold</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>23.02.2025</td>
+                    <td>03.2025</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 41 ohne Griffbrett</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>23.02.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 42 Schuster Holm</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>28.02.2025</td>
+                    <td>03.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (09.11.2026)</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 45 Ohne Griffbrett lemmeros</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>23.03.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 44 schwarze Geige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>30.03.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 43 Lutz Wiener Geige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>14.09.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 46 Kloz Geige</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>14.09.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 50 Hopf 5 GB lackfrei</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>21.09.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 51 dunkelrot</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>01.10.2025</td>
+                    <td>10.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (17.01.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 52 Zarge offen</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>02.10.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 53 lackab ¾</span></td>
+                    <td><span class="epoch-tag">Barock-Spätbarock</span></td>
+                    <td>15.11.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 54 Astlochgeige ¾</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>20.11.2025</td>
+                    <td>12.2025-01.2026</td>
+                    <td><span class="badge badge-sold">Verkauft (07.09.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 55</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>23.11.2025</td>
+                    <td>12.2025</td>
+                    <td><span class="badge badge-sold">Verkauft (06.01.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><a href="g056.pdf" target="_blank" rel="noopener" class="violin-name">Violine 56 rotbraun</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>27.12.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 57 Halsab 66€</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>30.12.2025</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 58 Zebrabrett</span></td>
+                    <td><span class="epoch-tag">Spätbarock</span></td>
+                    <td>03.03.2026</td>
+                    <td>10.2026 - …</td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><a href="g059.pdf" target="_blank" rel="noopener" class="violin-name">Violine 59 Reichel</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="epoch-tag">Übergang</span></td>
+                    <td>26.04.2026</td>
+                    <td>-</td>
+                    <td><span class="badge badge-sold">Verkauft (08.12.2026)</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 60 ¾</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>01.05.2026</td>
+                    <td>10.-11.2026</td>
+                    <td><span class="badge badge-sold">Verkauft (08.09.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 61 ¾ Frankreich Bassot</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>02.05.2026</td>
+                    <td>05.2026</td>
+                    <td><span class="badge badge-sold">Verkauft (13.10.2026)</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><a href="g062.pdf" target="_blank" rel="noopener" class="violin-name">Violine 62 ½ Kleine Rote</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>13.05.2026</td>
+                    <td>12.2026</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 63 ¾ 1900</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>23.05.2026</td>
+                    <td>09.-10.2026</td>
+                    <td><span class="badge badge-sold">Verkauft (29.10.2026)</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 64 ¾</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>27.05.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-sold">Verkauft (11.2026?)</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><a href="g065.pdf" target="_blank" rel="noopener" class="violin-name">Violine 65 Barono</a> <span class="doc-tag">Akte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>02.06.2026</td>
+                    <td>12.2026</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violinen 66/67 ½</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>04.06.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 68</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>29.06.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 69</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>29.06.2026</td>
+                    <td>09.2026 - …</td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 70 Schnäggeputt</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>10.11.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="sold">
+                    <td><span class="violin-name-plain">Violine 71 Valko Siebenbürgen</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>24.08.2026</td>
+                    <td>09.-10.2026</td>
+                    <td><span class="badge badge-sold">Verkauft (07.11.2026)</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><span class="violin-name-plain">Violine 72 Hopf 6</span></td>
+                    <td><span class="epoch-tag">Übergang</span></td>
+                    <td>21.09.2026</td>
+                    <td>12.2026</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 73</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>27.09.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><span class="violin-name-plain">Violine 74 Mittenwälderin</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>19.10.2026</td>
+                    <td>11.2026</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 75 ½ Barock GB</span></td>
+                    <td><span class="epoch-tag">Barock</span></td>
+                    <td>25.10.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 76 ¾ Sachsen</span></td>
+                    <td><span class="epoch-tag">Übergang</span></td>
+                    <td>07.11.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 77 Stainerkopie</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>11.11.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 78 Megakasten</span></td>
+                    <td><span class="epoch-tag">Spätbarock Übergang</span></td>
+                    <td>11.11.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 79 ohne Kanten</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>15.11.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 80 kein Hopf</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>22.11.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 81 alles Alte</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>30.11.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 82 Zopf 2</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>01.12.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="workshop">
+                    <td><span class="violin-name-plain">Violine 83 ¾ family</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>13.12.2026</td>
+                    <td><span class="muted">ausstehend</span></td>
+                    <td><span class="badge badge-work">Zur Reparatur / In Arbeit</span></td>
+                    <td style="text-align:center;"><span class="check-yes" title="Werkstatt-Zettel &amp; QR-Code vorhanden">&#10003;</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><span class="violin-name-plain">Viola 1 Roybratsche</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>24.01.2026</td>
+                    <td>01.-02.2026</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+                <tr data-status="collection">
+                    <td><span class="violin-name-plain">Viola 2 Sachsenbratsche</span></td>
+                    <td><span class="muted">-</span></td>
+                    <td>17.09.2026</td>
+                    <td>09.2026</td>
+                    <td><span class="badge badge-coll">Aktuelle Sammlung</span></td>
+                    <td style="text-align:center;"><span class="muted">-</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="exhibition-box">
+        <h2>Ausstellung &amp; Dekoration (eigener Verbleib)</h2>
+        <p>Anschauungs- und Schaufensterinstrumente außerhalb der regulären Verkaufs- und Restaurationsliste:</p>
+        <div class="table-wrap" style="margin-bottom: 0;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Instrument</th>
+                        <th>Ankauf</th>
+                        <th>Werkstatt</th>
+                        <th>Verbleib</th>
+                        <th style="text-align:center;">Gelabelt &amp; QR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="violin-name-plain">Violine 34 Pochette</span></td>
+                        <td>27.01.2025</td>
+                        <td>02.2025</td>
+                        <td><span class="badge badge-coll">Ausstellung (eigen)</span></td>
+                        <td style="text-align:center;"><span class="check-yes">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="violin-name-plain">Violine schwarz</span></td>
+                        <td>12.01.2025</td>
+                        <td><span class="muted">-</span></td>
+                        <td><span class="badge badge-coll">Ausstellung / Schaufenster</span></td>
+                        <td style="text-align:center;"><span class="muted">-</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="violin-name-plain">Violine weiß</span></td>
+                        <td>12.01.2025</td>
+                        <td><span class="muted">-</span></td>
+                        <td><span class="badge badge-coll">Ausstellung / Schaufenster</span></td>
+                        <td style="text-align:center;"><span class="muted">-</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; Christian Pest &ndash; Geigensammlung &amp; Geigenarchiv Koblenz | Stand der Chronik: 12/2026</p>
+    <p style="margin-top: 0.4rem;"><a href="index.html">Zurück zu den Instrumenten-Akten</a> &nbsp;&bull;&nbsp; <a href="rechtliches.html">Impressum, Haftungsausschluss &amp; Datenschutz</a></p>
+</footer>
+
+<script>
+    let currentFilter = 'all';
+
+    function setChronikFilter(status, btn) {
+        currentFilter = status;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterChronik();
+    }
+
+    function filterChronik() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const rows = document.querySelectorAll('#chronikTable tbody tr');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const status = row.getAttribute('data-status');
+            const text = row.innerText.toLowerCase();
+            const matchesFilter = (currentFilter === 'all' || status === currentFilter);
+            const matchesSearch = text.includes(query);
+
+            if (matchesFilter && matchesSearch) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        document.getElementById('statsBar').innerText = `Angezeigt: ${visibleCount} von ${rows.length} Sammlungs- und Werkstattinstrumenten`;
+    }
+</script>
+
+</body>
+</html>
